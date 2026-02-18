@@ -1,0 +1,31 @@
+CHIP Comparar numeros {
+    IN a[16], b[16];
+    OUT eq, lt, gt;
+
+    PARTS:
+    // out = a - b
+    ALU(
+        x=a,
+        y=b,
+        zx=false,
+        nx=false,
+        zy=false,
+        ny=true,
+        f=true,
+        no=true,
+        out=out,
+        zr=zr,
+        ng=ng
+    );
+
+    // igual
+    And(a=zr, b=true, out=equal);
+
+    // menor a 
+    And(a=ng, b=true, out=less);
+
+    // mayor a = !zr AND !ng
+    Not(in=zr, out=notZr);
+    Not(in=ng, out=notNg);
+    And(a=notZr, b=notNg, out=greater);
+}
